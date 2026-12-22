@@ -1,0 +1,1103 @@
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="https://www2.agenciatributaria.gob.es/static_files/common/dep/taiif/wsdl/ixbd/CbcNtnlDeclaration_v2.0.wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns3="http://schemas.xmlsoap.org/soap/http" xmlns:ns2="urn:aeat:cbcdac4:receipt:v20" xmlns:ns1="urn:aeat:cbcdac4:present:v20" name="Declaration" targetNamespace="https://www2.agenciatributaria.gob.es/static_files/common/dep/taiif/wsdl/ixbd/CbcNtnlDeclaration_v2.0.wsdl">
+  <wsdl:types>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:oecd:ties:isocbctypes:v11" version="1.0">
+
+  <xs:simpleType name="CountryCode_Type">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AF"/>
+      <xs:enumeration value="AX"/>
+      <xs:enumeration value="AL"/>
+      <xs:enumeration value="DZ"/>
+      <xs:enumeration value="AS"/>
+      <xs:enumeration value="AD"/>
+      <xs:enumeration value="AO"/>
+      <xs:enumeration value="AI"/>
+      <xs:enumeration value="AQ"/>
+      <xs:enumeration value="AG"/>
+      <xs:enumeration value="AR"/>
+      <xs:enumeration value="AM"/>
+      <xs:enumeration value="AW"/>
+      <xs:enumeration value="AU"/>
+      <xs:enumeration value="AT"/>
+      <xs:enumeration value="AZ"/>
+      <xs:enumeration value="BS"/>
+      <xs:enumeration value="BH"/>
+      <xs:enumeration value="BD"/>
+      <xs:enumeration value="BB"/>
+      <xs:enumeration value="BY"/>
+      <xs:enumeration value="BE"/>
+      <xs:enumeration value="BZ"/>
+      <xs:enumeration value="BJ"/>
+      <xs:enumeration value="BM"/>
+      <xs:enumeration value="BT"/>
+      <xs:enumeration value="BO"/>
+      <xs:enumeration value="BQ"/>
+      <xs:enumeration value="BA"/>
+      <xs:enumeration value="BW"/>
+      <xs:enumeration value="BV"/>
+      <xs:enumeration value="BR"/>
+      <xs:enumeration value="IO"/>
+      <xs:enumeration value="BN"/>
+      <xs:enumeration value="BG"/>
+      <xs:enumeration value="BF"/>
+      <xs:enumeration value="BI"/>
+      <xs:enumeration value="KH"/>
+      <xs:enumeration value="CM"/>
+      <xs:enumeration value="CA"/>
+      <xs:enumeration value="CV"/>
+      <xs:enumeration value="KY"/>
+      <xs:enumeration value="CF"/>
+      <xs:enumeration value="TD"/>
+      <xs:enumeration value="CL"/>
+      <xs:enumeration value="CN"/>
+      <xs:enumeration value="CX"/>
+      <xs:enumeration value="CC"/>
+      <xs:enumeration value="CO"/>
+      <xs:enumeration value="KM"/>
+      <xs:enumeration value="CG"/>
+      <xs:enumeration value="CD"/>
+      <xs:enumeration value="CK"/>
+      <xs:enumeration value="CR"/>
+      <xs:enumeration value="CI"/>
+      <xs:enumeration value="HR"/>
+      <xs:enumeration value="CU"/>
+      <xs:enumeration value="CW"/>
+      <xs:enumeration value="CY"/>
+      <xs:enumeration value="CZ"/>
+      <xs:enumeration value="DK"/>
+      <xs:enumeration value="DJ"/>
+      <xs:enumeration value="DM"/>
+      <xs:enumeration value="DO"/>
+      <xs:enumeration value="EC"/>
+      <xs:enumeration value="EG"/>
+      <xs:enumeration value="SV"/>
+      <xs:enumeration value="GQ"/>
+      <xs:enumeration value="ER"/>
+      <xs:enumeration value="EE"/>
+      <xs:enumeration value="ET"/>
+      <xs:enumeration value="FK"/>
+      <xs:enumeration value="FO"/>
+      <xs:enumeration value="FJ"/>
+      <xs:enumeration value="FI"/>
+      <xs:enumeration value="FR"/>
+      <xs:enumeration value="GF"/>
+      <xs:enumeration value="PF"/>
+      <xs:enumeration value="TF"/>
+      <xs:enumeration value="GA"/>
+      <xs:enumeration value="GM"/>
+      <xs:enumeration value="GE"/>
+      <xs:enumeration value="DE"/>
+      <xs:enumeration value="GH"/>
+      <xs:enumeration value="GI"/>
+      <xs:enumeration value="GR"/>
+      <xs:enumeration value="GL"/>
+      <xs:enumeration value="GD"/>
+      <xs:enumeration value="GP"/>
+      <xs:enumeration value="GU"/>
+      <xs:enumeration value="GT"/>
+      <xs:enumeration value="GG"/>
+      <xs:enumeration value="GN"/>
+      <xs:enumeration value="GW"/>
+      <xs:enumeration value="GY"/>
+      <xs:enumeration value="HT"/>
+      <xs:enumeration value="HM"/>
+      <xs:enumeration value="VA"/>
+      <xs:enumeration value="HN"/>
+      <xs:enumeration value="HK"/>
+      <xs:enumeration value="HU"/>
+      <xs:enumeration value="IS"/>
+      <xs:enumeration value="IN"/>
+      <xs:enumeration value="ID"/>
+      <xs:enumeration value="IR"/>
+      <xs:enumeration value="IQ"/>
+      <xs:enumeration value="IE"/>
+      <xs:enumeration value="IM"/>
+      <xs:enumeration value="IL"/>
+      <xs:enumeration value="IT"/>
+      <xs:enumeration value="JM"/>
+      <xs:enumeration value="JP"/>
+      <xs:enumeration value="JE"/>
+      <xs:enumeration value="JO"/>
+      <xs:enumeration value="KZ"/>
+      <xs:enumeration value="KE"/>
+      <xs:enumeration value="KI"/>
+      <xs:enumeration value="KP"/>
+      <xs:enumeration value="KR"/>
+      <xs:enumeration value="KW"/>
+      <xs:enumeration value="KG"/>
+      <xs:enumeration value="LA"/>
+      <xs:enumeration value="LV"/>
+      <xs:enumeration value="LB"/>
+      <xs:enumeration value="LS"/>
+      <xs:enumeration value="LR"/>
+      <xs:enumeration value="LY"/>
+      <xs:enumeration value="LI"/>
+      <xs:enumeration value="LT"/>
+      <xs:enumeration value="LU"/>
+      <xs:enumeration value="MO"/>
+      <xs:enumeration value="MK"/>
+      <xs:enumeration value="MG"/>
+      <xs:enumeration value="MW"/>
+      <xs:enumeration value="MY"/>
+      <xs:enumeration value="MV"/>
+      <xs:enumeration value="ML"/>
+      <xs:enumeration value="MT"/>
+      <xs:enumeration value="MH"/>
+      <xs:enumeration value="MQ"/>
+      <xs:enumeration value="MR"/>
+      <xs:enumeration value="MU"/>
+      <xs:enumeration value="YT"/>
+      <xs:enumeration value="MX"/>
+      <xs:enumeration value="FM"/>
+      <xs:enumeration value="MD"/>
+      <xs:enumeration value="MC"/>
+      <xs:enumeration value="MN"/>
+      <xs:enumeration value="ME"/>
+      <xs:enumeration value="MS"/>
+      <xs:enumeration value="MA"/>
+      <xs:enumeration value="MZ"/>
+      <xs:enumeration value="MM"/>
+      <xs:enumeration value="NA"/>
+      <xs:enumeration value="NR"/>
+      <xs:enumeration value="NP"/>
+      <xs:enumeration value="NL"/>
+      <xs:enumeration value="NC"/>
+      <xs:enumeration value="NZ"/>
+      <xs:enumeration value="NI"/>
+      <xs:enumeration value="NE"/>
+      <xs:enumeration value="NG"/>
+      <xs:enumeration value="NU"/>
+      <xs:enumeration value="NF"/>
+      <xs:enumeration value="MP"/>
+      <xs:enumeration value="NO"/>
+      <xs:enumeration value="OM"/>
+      <xs:enumeration value="PK"/>
+      <xs:enumeration value="PW"/>
+      <xs:enumeration value="PS"/>
+      <xs:enumeration value="PA"/>
+      <xs:enumeration value="PG"/>
+      <xs:enumeration value="PY"/>
+      <xs:enumeration value="PE"/>
+      <xs:enumeration value="PH"/>
+      <xs:enumeration value="PN"/>
+      <xs:enumeration value="PL"/>
+      <xs:enumeration value="PT"/>
+      <xs:enumeration value="PR"/>
+      <xs:enumeration value="QA"/>
+      <xs:enumeration value="RE"/>
+      <xs:enumeration value="RO"/>
+      <xs:enumeration value="RU"/>
+      <xs:enumeration value="RW"/>
+      <xs:enumeration value="BL"/>
+      <xs:enumeration value="SH"/>
+      <xs:enumeration value="KN"/>
+      <xs:enumeration value="LC"/>
+      <xs:enumeration value="MF"/>
+      <xs:enumeration value="PM"/>
+      <xs:enumeration value="VC"/>
+      <xs:enumeration value="WS"/>
+      <xs:enumeration value="SM"/>
+      <xs:enumeration value="ST"/>
+      <xs:enumeration value="SA"/>
+      <xs:enumeration value="SN"/>
+      <xs:enumeration value="RS"/>
+      <xs:enumeration value="SC"/>
+      <xs:enumeration value="SL"/>
+      <xs:enumeration value="SG"/>
+      <xs:enumeration value="SX"/>
+      <xs:enumeration value="SK"/>
+      <xs:enumeration value="SI"/>
+      <xs:enumeration value="SB"/>
+      <xs:enumeration value="SO"/>
+      <xs:enumeration value="ZA"/>
+      <xs:enumeration value="GS"/>
+      <xs:enumeration value="SS"/>
+      <xs:enumeration value="ES"/>
+      <xs:enumeration value="LK"/>
+      <xs:enumeration value="SD"/>
+      <xs:enumeration value="SR"/>
+      <xs:enumeration value="SJ"/>
+      <xs:enumeration value="SZ"/>
+      <xs:enumeration value="SE"/>
+      <xs:enumeration value="CH"/>
+      <xs:enumeration value="SY"/>
+      <xs:enumeration value="TW"/>
+      <xs:enumeration value="TJ"/>
+      <xs:enumeration value="TZ"/>
+      <xs:enumeration value="TH"/>
+      <xs:enumeration value="TL"/>
+      <xs:enumeration value="TG"/>
+      <xs:enumeration value="TK"/>
+      <xs:enumeration value="TO"/>
+      <xs:enumeration value="TT"/>
+      <xs:enumeration value="TN"/>
+      <xs:enumeration value="TR"/>
+      <xs:enumeration value="TM"/>
+      <xs:enumeration value="TC"/>
+      <xs:enumeration value="TV"/>
+      <xs:enumeration value="UG"/>
+      <xs:enumeration value="UA"/>
+      <xs:enumeration value="AE"/>
+      <xs:enumeration value="GB"/>
+      <xs:enumeration value="US"/>
+      <xs:enumeration value="UM"/>
+      <xs:enumeration value="UY"/>
+      <xs:enumeration value="UZ"/>
+      <xs:enumeration value="VU"/>
+      <xs:enumeration value="VE"/>
+      <xs:enumeration value="VN"/>
+      <xs:enumeration value="VG"/>
+      <xs:enumeration value="VI"/>
+      <xs:enumeration value="WF"/>
+      <xs:enumeration value="EH"/>
+      <xs:enumeration value="YE"/>
+      <xs:enumeration value="ZM"/>
+      <xs:enumeration value="ZW"/>
+      <xs:enumeration value="XK"/>
+      <xs:enumeration value="X5"/>
+      <xs:enumeration value="XX"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LanguageCode_Type">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AA"/>
+      <xs:enumeration value="AB"/>
+      <xs:enumeration value="AF"/>
+      <xs:enumeration value="AK"/>
+      <xs:enumeration value="SQ"/>
+      <xs:enumeration value="AM"/>
+      <xs:enumeration value="AR"/>
+      <xs:enumeration value="AN"/>
+      <xs:enumeration value="HY"/>
+      <xs:enumeration value="AS"/>
+      <xs:enumeration value="AV"/>
+      <xs:enumeration value="AE"/>
+      <xs:enumeration value="AY"/>
+      <xs:enumeration value="AZ"/>
+      <xs:enumeration value="BA"/>
+      <xs:enumeration value="BM"/>
+      <xs:enumeration value="EU"/>
+      <xs:enumeration value="BE"/>
+      <xs:enumeration value="BN"/>
+      <xs:enumeration value="BH"/>
+      <xs:enumeration value="BI"/>
+      <xs:enumeration value="BS"/>
+      <xs:enumeration value="BR"/>
+      <xs:enumeration value="BG"/>
+      <xs:enumeration value="MY"/>
+      <xs:enumeration value="CA"/>
+      <xs:enumeration value="CH"/>
+      <xs:enumeration value="CE"/>
+      <xs:enumeration value="ZH"/>
+      <xs:enumeration value="CU"/>
+      <xs:enumeration value="CV"/>
+      <xs:enumeration value="KW"/>
+      <xs:enumeration value="CO"/>
+      <xs:enumeration value="CR"/>
+      <xs:enumeration value="CS"/>
+      <xs:enumeration value="DA"/>
+      <xs:enumeration value="DV"/>
+      <xs:enumeration value="NL"/>
+      <xs:enumeration value="DZ"/>
+      <xs:enumeration value="EN"/>
+      <xs:enumeration value="EO"/>
+      <xs:enumeration value="ET"/>
+      <xs:enumeration value="EE"/>
+      <xs:enumeration value="FO"/>
+      <xs:enumeration value="FJ"/>
+      <xs:enumeration value="FI"/>
+      <xs:enumeration value="FR"/>
+      <xs:enumeration value="FY"/>
+      <xs:enumeration value="FF"/>
+      <xs:enumeration value="KA"/>
+      <xs:enumeration value="DE"/>
+      <xs:enumeration value="GD"/>
+      <xs:enumeration value="GA"/>
+      <xs:enumeration value="GL"/>
+      <xs:enumeration value="GV"/>
+      <xs:enumeration value="EL"/>
+      <xs:enumeration value="GN"/>
+      <xs:enumeration value="GU"/>
+      <xs:enumeration value="HT"/>
+      <xs:enumeration value="HA"/>
+      <xs:enumeration value="HE"/>
+      <xs:enumeration value="HZ"/>
+      <xs:enumeration value="HI"/>
+      <xs:enumeration value="HO"/>
+      <xs:enumeration value="HR"/>
+      <xs:enumeration value="HU"/>
+      <xs:enumeration value="IG"/>
+      <xs:enumeration value="IS"/>
+      <xs:enumeration value="IO"/>
+      <xs:enumeration value="II"/>
+      <xs:enumeration value="IU"/>
+      <xs:enumeration value="IE"/>
+      <xs:enumeration value="IA"/>
+      <xs:enumeration value="ID"/>
+      <xs:enumeration value="IK"/>
+      <xs:enumeration value="IT"/>
+      <xs:enumeration value="JV"/>
+      <xs:enumeration value="JA"/>
+      <xs:enumeration value="KL"/>
+      <xs:enumeration value="KN"/>
+      <xs:enumeration value="KS"/>
+      <xs:enumeration value="KR"/>
+      <xs:enumeration value="KK"/>
+      <xs:enumeration value="KM"/>
+      <xs:enumeration value="KI"/>
+      <xs:enumeration value="RW"/>
+      <xs:enumeration value="KY"/>
+      <xs:enumeration value="KV"/>
+      <xs:enumeration value="KG"/>
+      <xs:enumeration value="KO"/>
+      <xs:enumeration value="KJ"/>
+      <xs:enumeration value="KU"/>
+      <xs:enumeration value="LO"/>
+      <xs:enumeration value="LA"/>
+      <xs:enumeration value="LV"/>
+      <xs:enumeration value="LI"/>
+      <xs:enumeration value="LN"/>
+      <xs:enumeration value="LT"/>
+      <xs:enumeration value="LB"/>
+      <xs:enumeration value="LU"/>
+      <xs:enumeration value="LG"/>
+      <xs:enumeration value="MK"/>
+      <xs:enumeration value="MH"/>
+      <xs:enumeration value="ML"/>
+      <xs:enumeration value="MI"/>
+      <xs:enumeration value="MR"/>
+      <xs:enumeration value="MS"/>
+      <xs:enumeration value="MG"/>
+      <xs:enumeration value="MT"/>
+      <xs:enumeration value="MN"/>
+      <xs:enumeration value="NA"/>
+      <xs:enumeration value="NV"/>
+      <xs:enumeration value="NR"/>
+      <xs:enumeration value="ND"/>
+      <xs:enumeration value="NG"/>
+      <xs:enumeration value="NE"/>
+      <xs:enumeration value="NN"/>
+      <xs:enumeration value="NB"/>
+      <xs:enumeration value="NO"/>
+      <xs:enumeration value="NY"/>
+      <xs:enumeration value="OC"/>
+      <xs:enumeration value="OJ"/>
+      <xs:enumeration value="OR"/>
+      <xs:enumeration value="OM"/>
+      <xs:enumeration value="OS"/>
+      <xs:enumeration value="PA"/>
+      <xs:enumeration value="FA"/>
+      <xs:enumeration value="PI"/>
+      <xs:enumeration value="PL"/>
+      <xs:enumeration value="PT"/>
+      <xs:enumeration value="PS"/>
+      <xs:enumeration value="QU"/>
+      <xs:enumeration value="RM"/>
+      <xs:enumeration value="RO"/>
+      <xs:enumeration value="RN"/>
+      <xs:enumeration value="RU"/>
+      <xs:enumeration value="SG"/>
+      <xs:enumeration value="SA"/>
+      <xs:enumeration value="SI"/>
+      <xs:enumeration value="SK"/>
+      <xs:enumeration value="SL"/>
+      <xs:enumeration value="SE"/>
+      <xs:enumeration value="SM"/>
+      <xs:enumeration value="SN"/>
+      <xs:enumeration value="SD"/>
+      <xs:enumeration value="SO"/>
+      <xs:enumeration value="ST"/>
+      <xs:enumeration value="ES"/>
+      <xs:enumeration value="SC"/>
+      <xs:enumeration value="SR"/>
+      <xs:enumeration value="SS"/>
+      <xs:enumeration value="SU"/>
+      <xs:enumeration value="SW"/>
+      <xs:enumeration value="SV"/>
+      <xs:enumeration value="TY"/>
+      <xs:enumeration value="TA"/>
+      <xs:enumeration value="TT"/>
+      <xs:enumeration value="TE"/>
+      <xs:enumeration value="TG"/>
+      <xs:enumeration value="TL"/>
+      <xs:enumeration value="TH"/>
+      <xs:enumeration value="BO"/>
+      <xs:enumeration value="TI"/>
+      <xs:enumeration value="TO"/>
+      <xs:enumeration value="TN"/>
+      <xs:enumeration value="TS"/>
+      <xs:enumeration value="TK"/>
+      <xs:enumeration value="TR"/>
+      <xs:enumeration value="TW"/>
+      <xs:enumeration value="UG"/>
+      <xs:enumeration value="UK"/>
+      <xs:enumeration value="UR"/>
+      <xs:enumeration value="UZ"/>
+      <xs:enumeration value="VE"/>
+      <xs:enumeration value="VI"/>
+      <xs:enumeration value="VO"/>
+      <xs:enumeration value="CY"/>
+      <xs:enumeration value="WA"/>
+      <xs:enumeration value="WO"/>
+      <xs:enumeration value="XH"/>
+      <xs:enumeration value="YI"/>
+      <xs:enumeration value="YO"/>
+      <xs:enumeration value="ZA"/>
+      <xs:enumeration value="ZU"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="currCode_Type">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AED"/>
+      <xs:enumeration value="AFN"/>
+      <xs:enumeration value="ALL"/>
+      <xs:enumeration value="AMD"/>
+      <xs:enumeration value="ANG"/>
+      <xs:enumeration value="AOA"/>
+      <xs:enumeration value="ARS"/>
+      <xs:enumeration value="AUD"/>
+      <xs:enumeration value="AWG"/>
+      <xs:enumeration value="AZN"/>
+      <xs:enumeration value="BAM"/>
+      <xs:enumeration value="BBD"/>
+      <xs:enumeration value="BDT"/>
+      <xs:enumeration value="BGN"/>
+      <xs:enumeration value="BHD"/>
+      <xs:enumeration value="BIF"/>
+      <xs:enumeration value="BMD"/>
+      <xs:enumeration value="BND"/>
+      <xs:enumeration value="BOB"/>
+      <xs:enumeration value="BOV"/>
+      <xs:enumeration value="BRL"/>
+      <xs:enumeration value="BSD"/>
+      <xs:enumeration value="BTN"/>
+      <xs:enumeration value="BWP"/>
+      <xs:enumeration value="BYN"/>
+      <xs:enumeration value="BYR"/>
+      <xs:enumeration value="BZD"/>
+      <xs:enumeration value="CAD"/>
+      <xs:enumeration value="CDF"/>
+      <xs:enumeration value="CHE"/>
+      <xs:enumeration value="CHF"/>
+      <xs:enumeration value="CHW"/>
+      <xs:enumeration value="CLF"/>
+      <xs:enumeration value="CLP"/>
+      <xs:enumeration value="CNY"/>
+      <xs:enumeration value="COP"/>
+      <xs:enumeration value="COU"/>
+      <xs:enumeration value="CRC"/>
+      <xs:enumeration value="CUC"/>
+      <xs:enumeration value="CUP"/>
+      <xs:enumeration value="CVE"/>
+      <xs:enumeration value="CZK"/>
+      <xs:enumeration value="DJF"/>
+      <xs:enumeration value="DKK"/>
+      <xs:enumeration value="DOP"/>
+      <xs:enumeration value="DZD"/>
+      <xs:enumeration value="EGP"/>
+      <xs:enumeration value="ERN"/>
+      <xs:enumeration value="ETB"/>
+      <xs:enumeration value="EUR"/>
+      <xs:enumeration value="FJD"/>
+      <xs:enumeration value="FKP"/>
+      <xs:enumeration value="GBP"/>
+      <xs:enumeration value="GEL"/>
+      <xs:enumeration value="GHS"/>
+      <xs:enumeration value="GIP"/>
+      <xs:enumeration value="GMD"/>
+      <xs:enumeration value="GNF"/>
+      <xs:enumeration value="GTQ"/>
+      <xs:enumeration value="GYD"/>
+      <xs:enumeration value="HKD"/>
+      <xs:enumeration value="HNL"/>
+      <xs:enumeration value="HRK"/>
+      <xs:enumeration value="HTG"/>
+      <xs:enumeration value="HUF"/>
+      <xs:enumeration value="IDR"/>
+      <xs:enumeration value="ILS"/>
+      <xs:enumeration value="INR"/>
+      <xs:enumeration value="IQD"/>
+      <xs:enumeration value="IRR"/>
+      <xs:enumeration value="ISK"/>
+      <xs:enumeration value="JMD"/>
+      <xs:enumeration value="JOD"/>
+      <xs:enumeration value="JPY"/>
+      <xs:enumeration value="KES"/>
+      <xs:enumeration value="KGS"/>
+      <xs:enumeration value="KHR"/>
+      <xs:enumeration value="KMF"/>
+      <xs:enumeration value="KPW"/>
+      <xs:enumeration value="KRW"/>
+      <xs:enumeration value="KWD"/>
+      <xs:enumeration value="KYD"/>
+      <xs:enumeration value="KZT"/>
+      <xs:enumeration value="LAK"/>
+      <xs:enumeration value="LBP"/>
+      <xs:enumeration value="LKR"/>
+      <xs:enumeration value="LRD"/>
+      <xs:enumeration value="LSL"/>
+      <xs:enumeration value="LTL"/>
+      <xs:enumeration value="LVL"/>
+      <xs:enumeration value="LYD"/>
+      <xs:enumeration value="MAD"/>
+      <xs:enumeration value="MDL"/>
+      <xs:enumeration value="MGA"/>
+      <xs:enumeration value="MKD"/>
+      <xs:enumeration value="MMK"/>
+      <xs:enumeration value="MNT"/>
+      <xs:enumeration value="MOP"/>
+      <xs:enumeration value="MRO"/>
+      <xs:enumeration value="MRU"/>
+      <xs:enumeration value="MUR"/>
+      <xs:enumeration value="MVR"/>
+      <xs:enumeration value="MWK"/>
+      <xs:enumeration value="MXN"/>
+      <xs:enumeration value="MXV"/>
+      <xs:enumeration value="MYR"/>
+      <xs:enumeration value="MZN"/>
+      <xs:enumeration value="NAD"/>
+      <xs:enumeration value="NGN"/>
+      <xs:enumeration value="NIO"/>
+      <xs:enumeration value="NOK"/>
+      <xs:enumeration value="NPR"/>
+      <xs:enumeration value="NZD"/>
+      <xs:enumeration value="OMR"/>
+      <xs:enumeration value="PAB"/>
+      <xs:enumeration value="PEN"/>
+      <xs:enumeration value="PGK"/>
+      <xs:enumeration value="PHP"/>
+      <xs:enumeration value="PKR"/>
+      <xs:enumeration value="PLN"/>
+      <xs:enumeration value="PYG"/>
+      <xs:enumeration value="QAR"/>
+      <xs:enumeration value="RON"/>
+      <xs:enumeration value="RSD"/>
+      <xs:enumeration value="RUB"/>
+      <xs:enumeration value="RWF"/>
+      <xs:enumeration value="SAR"/>
+      <xs:enumeration value="SBD"/>
+      <xs:enumeration value="SCR"/>
+      <xs:enumeration value="SDG"/>
+      <xs:enumeration value="SEK"/>
+      <xs:enumeration value="SGD"/>
+      <xs:enumeration value="SHP"/>
+      <xs:enumeration value="SLL"/>
+      <xs:enumeration value="SOS"/>
+      <xs:enumeration value="SRD"/>
+      <xs:enumeration value="SSP"/>
+      <xs:enumeration value="STD"/>
+      <xs:enumeration value="STN"/>
+      <xs:enumeration value="SVC"/>
+      <xs:enumeration value="SYP"/>
+      <xs:enumeration value="SZL"/>
+      <xs:enumeration value="THB"/>
+      <xs:enumeration value="TJS"/>
+      <xs:enumeration value="TMT"/>
+      <xs:enumeration value="TND"/>
+      <xs:enumeration value="TOP"/>
+      <xs:enumeration value="TRY"/>
+      <xs:enumeration value="TTD"/>
+      <xs:enumeration value="TWD"/>
+      <xs:enumeration value="TZS"/>
+      <xs:enumeration value="UAH"/>
+      <xs:enumeration value="UGX"/>
+      <xs:enumeration value="USD"/>
+      <xs:enumeration value="USN"/>
+      <xs:enumeration value="USS"/>
+      <xs:enumeration value="UYI"/>
+      <xs:enumeration value="UYU"/>
+      <xs:enumeration value="UYW"/>
+      <xs:enumeration value="UZS"/>
+      <xs:enumeration value="VEF"/>
+      <xs:enumeration value="VES"/>
+      <xs:enumeration value="VND"/>
+      <xs:enumeration value="VUV"/>
+      <xs:enumeration value="WST"/>
+      <xs:enumeration value="XAF"/>
+      <xs:enumeration value="XAG"/>
+      <xs:enumeration value="XAU"/>
+      <xs:enumeration value="XBA"/>
+      <xs:enumeration value="XBB"/>
+      <xs:enumeration value="XBC"/>
+      <xs:enumeration value="XBD"/>
+      <xs:enumeration value="XCD"/>
+      <xs:enumeration value="XDR"/>
+      <xs:enumeration value="XFU"/>
+      <xs:enumeration value="XOF"/>
+      <xs:enumeration value="XPD"/>
+      <xs:enumeration value="XPF"/>
+      <xs:enumeration value="XPT"/>
+      <xs:enumeration value="XSU"/>
+      <xs:enumeration value="XUA"/>
+      <xs:enumeration value="XXX"/>
+      <xs:enumeration value="YER"/>
+      <xs:enumeration value="ZAR"/>
+      <xs:enumeration value="ZMW"/>
+      <xs:enumeration value="ZWL"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="urn:oecd:ties:cbcstf:v50" xmlns:ns1="urn:oecd:ties:isocbctypes:v11" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="urn:oecd:ties:cbcstf:v50" version="1.0">
+  <xs:import namespace="urn:oecd:ties:isocbctypes:v11"/>
+  <xs:complexType name="DocSpec_Type">
+    <xs:sequence>
+      <xs:element name="DocTypeIndic" type="xs:string"/>
+      <xs:element name="DocRefId" type="xs:string"/>
+      <xs:element minOccurs="0" name="CorrMessageRefId" type="xs:string"/>
+      <xs:element minOccurs="0" name="CorrDocRefId" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="StringMin1Max4000WithLang_Type">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="language" type="ns1:LanguageCode_Type"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="OECDDocTypeIndic_EnumType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OECD0"/>
+      <xs:enumeration value="OECD1"/>
+      <xs:enumeration value="OECD2"/>
+      <xs:enumeration value="OECD3"/>
+      <xs:enumeration value="OECD10"/>
+      <xs:enumeration value="OECD11"/>
+      <xs:enumeration value="OECD12"/>
+      <xs:enumeration value="OECD13"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="OECDLegalAddressType_EnumType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OECD301"/>
+      <xs:enumeration value="OECD302"/>
+      <xs:enumeration value="OECD303"/>
+      <xs:enumeration value="OECD304"/>
+      <xs:enumeration value="OECD305"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="urn:oecd:ties:cbc:v20" xmlns:ns2="urn:oecd:ties:isocbctypes:v11" xmlns:ns1="urn:oecd:ties:cbcstf:v50" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="urn:oecd:ties:cbc:v20" version="1.0">
+  <xs:import namespace="urn:oecd:ties:cbcstf:v50"/>
+  <xs:import namespace="urn:oecd:ties:isocbctypes:v11"/>
+  <xs:element name="CBC_OECD">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="MessageSpec" type="tns:MessageSpec_Type"/>
+        <xs:element maxOccurs="unbounded" name="CbcBody" type="tns:CbcBody_Type"/>
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CbcBody_Type">
+    <xs:sequence>
+      <xs:element name="ReportingEntity" type="tns:CorrectableReportingEntity_Type"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="CbcReports" type="tns:CorrectableCbcReport_Type"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="AdditionalInfo" type="tns:CorrectableAdditionalInfo_Type"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CorrectableReportingEntity_Type">
+    <xs:complexContent>
+      <xs:extension base="tns:ReportingEntity_Type">
+        <xs:sequence>
+          <xs:element name="DocSpec" type="ns1:DocSpec_Type"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="ReportingEntity_Type">
+    <xs:sequence>
+      <xs:element name="Entity" type="tns:OrganisationParty_Type"/>
+      <xs:element minOccurs="0" name="NameMNEGroup" type="xs:string"/>
+      <xs:element name="ReportingRole" type="xs:string"/>
+      <xs:element name="ReportingPeriod">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="StartDate" type="xs:date"/>
+            <xs:element name="EndDate" type="xs:date"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="OrganisationParty_Type">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" name="ResCountryCode" type="xs:string"/>
+      <xs:element name="TIN" type="tns:TIN_Type"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="IN" type="tns:OrganisationIN_Type"/>
+      <xs:element maxOccurs="unbounded" name="Name" type="tns:NameOrganisation_Type"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="Address" type="tns:Address_Type"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TIN_Type">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="issuedBy" type="ns2:CountryCode_Type"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="OrganisationIN_Type">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="issuedBy" type="ns2:CountryCode_Type"/>
+        <xs:attribute name="INType" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="NameOrganisation_Type">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+  <xs:complexType name="Address_Type">
+    <xs:sequence>
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element name="CountryCode" type="ns2:CountryCode_Type"/>
+        <xs:element name="AddressFree" type="xs:string"/>
+        <xs:element name="AddressFix" type="tns:AddressFix_Type"/>
+      </xs:choice>
+    </xs:sequence>
+    <xs:attribute name="legalAddressType" type="ns1:OECDLegalAddressType_EnumType"/>
+  </xs:complexType>
+  <xs:complexType name="CorrectableAdditionalInfo_Type">
+    <xs:sequence>
+      <xs:element name="DocSpec" type="ns1:DocSpec_Type"/>
+      <xs:element maxOccurs="unbounded" name="OtherInfo" type="ns1:StringMin1Max4000WithLang_Type"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="ResCountryCode" type="xs:string"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="SummaryRef" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CorrectableCbcReport_Type">
+    <xs:sequence>
+      <xs:element name="DocSpec" type="ns1:DocSpec_Type"/>
+      <xs:element name="ResCountryCode" type="xs:string"/>
+      <xs:element name="Summary">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Revenues">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Unrelated" type="tns:MonAmnt_Type"/>
+                  <xs:element name="Related" type="tns:MonAmnt_Type"/>
+                  <xs:element name="Total" type="tns:MonAmnt_Type"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="ProfitOrLoss" type="tns:MonAmnt_Type"/>
+            <xs:element name="TaxPaid" type="tns:MonAmnt_Type"/>
+            <xs:element name="TaxAccrued" type="tns:MonAmnt_Type"/>
+            <xs:element name="Capital" type="tns:MonAmnt_Type"/>
+            <xs:element name="Earnings" type="tns:MonAmnt_Type"/>
+            <xs:element name="NbEmployees" type="xs:integer"/>
+            <xs:element name="Assets" type="tns:MonAmnt_Type"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element maxOccurs="unbounded" name="ConstEntities" type="tns:ConstituentEntity_Type"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MonAmnt_Type">
+    <xs:simpleContent>
+      <xs:extension base="xs:integer">
+        <xs:attribute name="currCode" type="ns2:currCode_Type" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="ConstituentEntity_Type">
+    <xs:sequence>
+      <xs:element name="ConstEntity" type="tns:OrganisationParty_Type"/>
+      <xs:element minOccurs="0" name="Role" type="xs:string"/>
+      <xs:element minOccurs="0" name="IncorpCountryCode" type="xs:string"/>
+      <xs:element maxOccurs="unbounded" name="BizActivities" type="xs:string"/>
+      <xs:element minOccurs="0" name="OtherEntityInfo" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MessageSpec_Type">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="SendingEntityIN" type="xs:string"/>
+      <xs:element name="TransmittingCountry" type="xs:string"/>
+      <xs:element maxOccurs="unbounded" name="ReceivingCountry" type="xs:string"/>
+      <xs:element name="MessageType" type="xs:string"/>
+      <xs:element minOccurs="0" name="Language" type="xs:string"/>
+      <xs:element minOccurs="0" name="Warning" type="xs:string"/>
+      <xs:element minOccurs="0" name="Contact" type="xs:string"/>
+      <xs:element name="MessageRefId" type="xs:string"/>
+      <xs:element name="MessageTypeIndic" type="xs:string"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="CorrMessageRefId" type="xs:string"/>
+      <xs:element name="ReportingPeriod" type="xs:date"/>
+      <xs:element name="Timestamp" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AddressFix_Type">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Street" type="xs:string"/>
+      <xs:element minOccurs="0" name="BuildingIdentifier" type="xs:string"/>
+      <xs:element minOccurs="0" name="SuiteIdentifier" type="xs:string"/>
+      <xs:element minOccurs="0" name="FloorIdentifier" type="xs:string"/>
+      <xs:element minOccurs="0" name="DistrictName" type="xs:string"/>
+      <xs:element minOccurs="0" name="POB" type="xs:string"/>
+      <xs:element minOccurs="0" name="PostCode" type="xs:string"/>
+      <xs:element name="City" type="xs:string"/>
+      <xs:element minOccurs="0" name="CountrySubentity" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="CbcMessageTypeIndic_EnumType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="CBC401"/>
+      <xs:enumeration value="CBC402"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="CbcSummaryListElementsType_EnumType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="CBC601"/>
+      <xs:enumeration value="CBC602"/>
+      <xs:enumeration value="CBC603"/>
+      <xs:enumeration value="CBC604"/>
+      <xs:enumeration value="CBC605"/>
+      <xs:enumeration value="CBC606"/>
+      <xs:enumeration value="CBC607"/>
+      <xs:enumeration value="CBC608"/>
+      <xs:enumeration value="CBC609"/>
+      <xs:enumeration value="CBC610"/>
+      <xs:enumeration value="CBC611"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="UltimateParentEntityRole_EnumType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="CBC801"/>
+      <xs:enumeration value="CBC802"/>
+      <xs:enumeration value="CBC803"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="CbcBizActivityType_EnumType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="CBC501"/>
+      <xs:enumeration value="CBC502"/>
+      <xs:enumeration value="CBC503"/>
+      <xs:enumeration value="CBC504"/>
+      <xs:enumeration value="CBC505"/>
+      <xs:enumeration value="CBC506"/>
+      <xs:enumeration value="CBC507"/>
+      <xs:enumeration value="CBC508"/>
+      <xs:enumeration value="CBC509"/>
+      <xs:enumeration value="CBC510"/>
+      <xs:enumeration value="CBC511"/>
+      <xs:enumeration value="CBC512"/>
+      <xs:enumeration value="CBC513"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MessageType_EnumType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="CBC"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="CbcReportingRole_EnumType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="CBC701"/>
+      <xs:enumeration value="CBC702"/>
+      <xs:enumeration value="CBC703"/>
+      <xs:enumeration value="CBC704"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="urn:aeat:cbcdac4:receipt:v20" xmlns:ns3="urn:aeat:cbcdac4:ntnltypes:v20" xmlns:ns2="urn:oecd:ties:cbc:v20" xmlns:ns1="urn:oecd:ties:isocbctypes:v11" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="urn:aeat:cbcdac4:receipt:v20" version="1.0">
+  <xs:import namespace="urn:oecd:ties:isocbctypes:v11"/>
+  <xs:import namespace="urn:oecd:ties:cbc:v20"/>
+  <xs:import namespace="urn:aeat:cbcdac4:ntnltypes:v20"/>
+  <xs:element name="Receipt">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ReceiptHeader" type="tns:ReceiptHeader_Type"/>
+        <xs:element name="ReceiptBody" type="tns:ReceiptBody_Type"/>
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="ReceiptHeader_Type">
+    <xs:sequence>
+      <xs:element name="Presentation">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Reference" type="xs:string"/>
+            <xs:element minOccurs="0" name="Timestamp" type="xs:string"/>
+            <xs:element minOccurs="0" name="CSV" type="xs:string"/>
+            <xs:element minOccurs="0" name="Expediente" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PresentationCode" type="xs:string"/>
+      <xs:element name="NationalTIN" type="xs:string"/>
+      <xs:element minOccurs="0" name="Role" type="xs:string"/>
+      <xs:element name="MessageType" type="xs:string"/>
+      <xs:element minOccurs="0" name="Language" type="xs:string"/>
+      <xs:element minOccurs="0" name="Warning" type="xs:string"/>
+      <xs:element minOccurs="0" name="Contact" type="xs:string"/>
+      <xs:element name="MessageTypeIndic" type="xs:string"/>
+      <xs:element minOccurs="0" name="StartReportingPeriod" type="xs:date"/>
+      <xs:element name="ReportingPeriod" type="xs:date"/>
+      <xs:element name="PresentationType" type="xs:token"/>
+      <xs:element name="DataQuality" type="xs:token"/>
+      <xs:element name="Presenter">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="NationalTIN" type="xs:string"/>
+            <xs:element name="Name" type="xs:string"/>
+            <xs:element name="Relationship" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="result" type="ns3:Result_Type" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="ReceiptBody_Type">
+    <xs:sequence>
+      <xs:element name="AcceptedDocRefIds" type="xs:integer"/>
+      <xs:element name="RejectedDocRefIds" type="xs:integer"/>
+      <xs:element maxOccurs="unbounded" name="ValidationDetails">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:choice maxOccurs="unbounded" minOccurs="0">
+              <xs:element name="Error" type="ns3:Error_Type"/>
+              <xs:element name="DocRefId">
+                <xs:complexType>
+                  <xs:simpleContent>
+                    <xs:extension base="xs:string">
+                      <xs:attribute name="result" type="ns3:Result_Type" use="required"/>
+                    </xs:extension>
+                  </xs:simpleContent>
+                </xs:complexType>
+              </xs:element>
+            </xs:choice>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="urn:aeat:cbcdac4:present:v20" xmlns:ns2="urn:aeat:cbcdac4:ntnltypes:v20" xmlns:ns1="urn:oecd:ties:cbc:v20" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="urn:aeat:cbcdac4:present:v20" version="1.0">
+  <xs:import namespace="urn:oecd:ties:cbc:v20"/>
+  <xs:import namespace="urn:aeat:cbcdac4:ntnltypes:v20"/>
+  <xs:import namespace="urn:oecd:ties:cbcstf:v50"/>
+  <xs:element name="Presentation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="PresentationHeader" type="tns:PresentationHeader_Type"/>
+        <xs:element name="PresentationBody" type="ns1:CbcBody_Type"/>
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="PresentationHeader_Type">
+    <xs:sequence>
+      <xs:element name="PresentationCode" type="xs:string"/>
+      <xs:element name="NationalTIN" type="xs:string"/>
+      <xs:element name="Role" type="xs:string"/>
+      <xs:element name="MessageType" type="xs:string"/>
+      <xs:element minOccurs="0" name="Warning" type="xs:string"/>
+      <xs:element minOccurs="0" name="Contact" type="xs:string"/>
+      <xs:element name="MessageTypeIndic" type="xs:string"/>
+      <xs:element name="StartReportingPeriod" type="xs:date"/>
+      <xs:element name="EndReportingPeriod" type="xs:date"/>
+      <xs:element name="PresentationType" type="xs:token"/>
+      <xs:element name="DataQuality" type="xs:token"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:aeat:cbcdac4:ntnltypes:v20" version="1.0">
+
+  <xs:complexType name="Error_Type">
+    <xs:sequence>
+      <xs:element name="ErrorType" type="xs:string"/>
+      <xs:element name="ErrorCode" type="xs:string"/>
+      <xs:element name="ErrorDetails" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="PresentationType_Type">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Normal"/>
+      <xs:enumeration value="Simulation"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DataQuality_Type">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Medium"/>
+      <xs:enumeration value="Maximum"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Result_Type">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Accepted"/>
+      <xs:enumeration value="Partially accepted"/>
+      <xs:enumeration value="Rejected"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="https://www2.agenciatributaria.gob.es/static_files/common/dep/taiif/wsdl/ixbd/CbcNtnlDeclaration_v2.0.wsdl" attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="https://www2.agenciatributaria.gob.es/static_files/common/dep/taiif/wsdl/ixbd/CbcNtnlDeclaration_v2.0.wsdl">
+  <xsd:element name="AppException" type="tns:AppException"/>
+  <xsd:complexType name="AppException">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="localizedMessage" type="xsd:string"/>
+      <xsd:element minOccurs="0" name="severity" type="xsd:int"/>
+      <xsd:element minOccurs="0" name="interceptado" type="xsd:boolean"/>
+      <xsd:element minOccurs="0" name="smallStackTrace" type="xsd:string"/>
+      <xsd:element minOccurs="0" name="codApp" type="xsd:string"/>
+      <xsd:element minOccurs="0" name="method" type="xsd:string"/>
+      <xsd:element minOccurs="0" name="idException" type="xsd:string"/>
+      <xsd:element minOccurs="0" name="clase" type="xsd:string"/>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="userErrorCodes" type="xsd:string"/>
+      <xsd:element minOccurs="0" name="idUser" type="xsd:string"/>
+      <xsd:element minOccurs="0" name="serverInstance" type="xsd:string"/>
+      <xsd:element minOccurs="0" name="logErrorMessage" type="xsd:string"/>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="parameters" type="xsd:anyType"/>
+      <xsd:element minOccurs="0" name="message" type="xsd:string"/>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="AppException">
+    <wsdl:part element="tns:AppException" name="AppException">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="DeclareResponse">
+    <wsdl:part element="ns2:Receipt" name="Receipt">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="Declare">
+    <wsdl:part element="ns1:Presentation" name="Presentation">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="Declaration">
+    <wsdl:operation name="Declare">
+      <wsdl:input message="tns:Declare" name="Declare">
+    </wsdl:input>
+      <wsdl:output message="tns:DeclareResponse" name="DeclareResponse">
+    </wsdl:output>
+      <wsdl:fault message="tns:AppException" name="AppException">
+    </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="DeclarationSoapBinding" type="tns:Declaration">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="Declare">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="Declare">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="DeclareResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="AppException">
+        <soap:fault name="AppException" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Declaration">
+    <wsdl:port binding="tns:DeclarationSoapBinding" name="DeclarationImplPort">
+      <soap:address location="http://apps.bizkaia.eus:80/I30H001MEJB/Declaration/DeclarationImpl"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

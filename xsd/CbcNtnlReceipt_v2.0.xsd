@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- editado con XMLSpy v2015 rel. 4 sp1 (x64) (http://www.altova.com) por AEAT (Agencia Estatal de Administración Tributaria) -->
+<xsd:schema xmlns:nrec="urn:aeat:cbcdac4:receipt:v20" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:iso="urn:oecd:ties:isocbctypes:v11" xmlns:cty="urn:aeat:cbcdac4:ntnltypes:v20" xmlns:cbc="urn:oecd:ties:cbc:v20" targetNamespace="urn:aeat:cbcdac4:receipt:v20" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.0">
+	<xsd:import namespace="urn:oecd:ties:isocbctypes:v11" schemaLocation="isocbctypes_v1.1.xsd"/>
+	<xsd:import namespace="urn:aeat:cbcdac4:ntnltypes:v20" schemaLocation="CbcNtnlTypes_v2.0.xsd"/>
+	<xsd:import namespace="urn:oecd:ties:cbc:v20" schemaLocation="CbcXML_v2.0.xsd"/>
+	<!-- ReceiptHeader_Type Type -->
+	<xsd:complexType name="ReceiptHeader_Type">
+		<xsd:sequence>
+			<xsd:element name="Presentation">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="Reference" type="xsd:string">
+							<xsd:annotation>
+								<xsd:documentation xml:lang="es">Referencia de la presentación</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="Timestamp" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation xml:lang="es">Fecha y hora de la presentación</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="CSV" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation xml:lang="es">Código Seguro de Verificación</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="Expediente" type="xsd:string" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Referencia del expediente</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PresentationCode" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Identificador único del mensaje generado por el declarante</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="NationalTIN" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">NIF del titular de la declaración</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="Role" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Condición por la que la entidad declarante presenta el informe. Su valor, implica ciertos valores en la etiqueta "ReportingRole" en el Body</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="MessageType" type="xsd:string" fixed="CBC-DAC4">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Tipo de mensaje CBC</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="Language" type="iso:LanguageCode_Type" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Código del idioma en el que se expresa la información del elemento AdditionalInfo</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="Warning" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="en">Indicación de período distinto de doce meses</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="Contact" type="xsd:string" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="en">Dato de contacto en la entidad declarante, caso de incidencia en la presentación del modelo (correo, teléfono,..)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="MessageTypeIndic" type="cbc:CbcMessageTypeIndic_EnumType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Datos nuevos o correcciones</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="StartReportingPeriod" type="xsd:date" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="en">Primer día del periodo impostivo</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ReportingPeriod" type="xsd:date">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="en">Último día del periodo impostivo</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PresentationType" type="cty:PresentationType_Type">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Tipo de presentación normal o simulación para pruebas</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="DataQuality" type="cty:DataQuality_Type">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Nivel de calidad de los datos cuando se envía la declaración</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="Presenter">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="NationalTIN" type="xsd:string">
+							<xsd:annotation>
+								<xsd:documentation xml:lang="es">NIF del presentador</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="Name" type="xsd:string">
+							<xsd:annotation>
+								<xsd:documentation xml:lang="es">Nombre del presentador</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="Relationship" type="xsd:string">
+							<xsd:annotation>
+								<xsd:documentation xml:lang="es">Relación del presentador con el declarante</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+		<xsd:attribute name="result" type="cty:Result_Type" use="required">
+			<xsd:annotation>
+				<xsd:documentation xml:lang="es">Resultado de la presentación</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+	</xsd:complexType>
+	<!-- ReceiptBody_Type Type -->
+	<xsd:complexType name="ReceiptBody_Type">
+		<xsd:sequence>
+			<xsd:element name="AcceptedDocRefIds" type="xsd:integer">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Número de DocRefId aceptados</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="RejectedDocRefIds" type="xsd:integer">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Número de DocRefId rechazados</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ValidationDetails" maxOccurs="unbounded">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:choice>
+							<xsd:element name="Error" type="cty:Error_Type" maxOccurs="unbounded"/>
+							<xsd:sequence>
+								<xsd:element name="DocRefId">
+									<xsd:complexType>
+										<xsd:simpleContent>
+											<xsd:extension base="xsd:string">
+												<xsd:attribute name="result" type="cty:Result_Type" use="required">
+													<xsd:annotation>
+														<xsd:documentation xml:lang="es">DocRefId aceptado o rechazado</xsd:documentation>
+													</xsd:annotation>
+												</xsd:attribute>
+											</xsd:extension>
+										</xsd:simpleContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="Error" type="cty:Error_Type" minOccurs="0" maxOccurs="unbounded"/>
+							</xsd:sequence>
+						</xsd:choice>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- CBC Receipt -->
+	<xsd:element name="Receipt">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="ReceiptHeader" type="nrec:ReceiptHeader_Type"/>
+				<xsd:element name="ReceiptBody" type="nrec:ReceiptBody_Type"/>
+			</xsd:sequence>
+			<xsd:attribute name="version" type="xsd:string" use="required" fixed="2.0">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="en">CbC-DAC4 Receipt version</xsd:documentation>
+				</xsd:annotation>
+			</xsd:attribute>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

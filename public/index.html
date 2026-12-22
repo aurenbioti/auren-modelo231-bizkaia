@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo 231 · Hacienda Foral de Bizkaia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f5fbf%22/%3E%3C/svg%3E">
+<style>
+  :root { --tinta:#1d2330; --suave:#5b6474; --linea:#dfe3ea; --fondo:#f6f7f9; --azul:#1f5fbf; --verde:#1d7a46; --rojo:#b42318; --ambar:#9a6700; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tinta); background:var(--fondo); }
+  header { background:#fff; border-bottom:1px solid var(--linea); padding:14px 24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:17px; margin:0; font-weight:650; }
+  .chip { font-size:12px; padding:3px 9px; border-radius:99px; border:1px solid var(--linea); color:var(--suave); background:#fff; }
+  .chip.prueba { background:#eef4ff; color:var(--azul); border-color:#c9dafb; font-weight:600; }
+  .chip.real { background:#fdecea; color:var(--rojo); border-color:#f5c2bd; font-weight:600; }
+  .chip.ok { background:#e9f6ee; color:var(--verde); border-color:#bfe3cd; }
+  main { max-width:1280px; margin:0 auto; padding:20px 24px 80px; display:grid; gap:18px; }
+  section { background:#fff; border:1px solid var(--linea); border-radius:10px; padding:18px 20px; }
+  section h2 { font-size:15px; margin:0 0 4px; display:flex; align-items:center; gap:10px; }
+  section h2 .n { width:24px; height:24px; border-radius:50%; background:var(--tinta); color:#fff; font-size:12px; display:inline-grid; place-items:center; }
+  section > p.ayuda { margin:0 0 14px; color:var(--suave); }
+  .fila { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .rejilla { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px 14px; margin:12px 0; }
+  label { display:grid; gap:3px; font-size:12px; color:var(--suave); }
+  input, select, textarea { font:inherit; color:var(--tinta); border:1px solid var(--linea); border-radius:6px; padding:6px 8px; background:#fff; width:100%; }
+  textarea.xml { font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; height:360px; white-space:pre; }
+  button { font:inherit; font-weight:600; border:1px solid var(--linea); background:#fff; border-radius:7px; padding:7px 14px; cursor:pointer; }
+  button.prim { background:var(--azul); border-color:var(--azul); color:#fff; }
+  button.firma { background:#3b2e86; border-color:#3b2e86; color:#fff; }
+  button.enviar { background:var(--verde); border-color:var(--verde); color:#fff; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  button.mini { padding:2px 8px; font-weight:500; font-size:12px; }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; }
+  th, td { border-bottom:1px solid var(--linea); padding:4px 5px; text-align:left; vertical-align:middle; }
+  th { color:var(--suave); font-weight:600; font-size:11.5px; white-space:nowrap; }
+  td input, td select { padding:3px 5px; font-size:12.5px; }
+  td select { min-width:64px; }
+  td input.num { text-align:right; min-width:105px; }
+  .scroll { overflow-x:auto; }
+  .avisos { margin:10px 0 0; padding:10px 12px; border-radius:8px; background:#fff8e6; border:1px solid #f1dc9c; color:#5c4300; }
+  .avisos.error { background:#fdecea; border-color:#f5c2bd; color:#7a1a12; }
+  .avisos.ok { background:#e9f6ee; border-color:#bfe3cd; color:#14532d; }
+  .avisos ul { margin:4px 0 0; padding-left:18px; }
+  .caja { border:1px solid var(--linea); border-radius:8px; padding:10px 12px; background:var(--fondo); }
+  .kv { display:grid; grid-template-columns:max-content 1fr; gap:3px 14px; font-size:13px; }
+  .kv b { color:var(--suave); font-weight:600; }
+  .resultado { font-size:16px; font-weight:700; }
+  details summary { cursor:pointer; color:var(--suave); margin-top:8px; }
+  pre { font:11.5px/1.4 ui-monospace,Menlo,Consolas,monospace; background:#0f1420; color:#dfe6f3; padding:12px; border-radius:8px; overflow:auto; max-height:360px; }
+  .leyenda { font-size:11.5px; color:var(--suave); margin-top:6px; }
+  .total { color:var(--suave); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Modelo 231 · Información país por país · Hacienda Foral de Bizkaia</h1>
+  <span id="chipModo" class="chip prueba">MODO PRUEBA · Simulation</span>
+  <span id="chipCert" class="chip">Sin certificado</span>
+  <span id="chipEndpoint" class="chip"></span>
+</header>
+
+<main>
+  <!-- 1. DATOS -->
+  <section>
+    <h2><span class="n">1</span>Datos de la declaración</h2>
+    <p class="ayuda">Importa el Excel del CbC report o rellena los datos. Todo es editable antes de generar el XML. Importes en euros, sin decimales.</p>
+    <div class="fila">
+      <input type="file" id="fExcel" accept=".xlsx" style="max-width:340px">
+      <button id="bExcel">Importar Excel</button>
+    </div>
+    <div id="avisosExcel"></div>
+
+    <div class="rejilla">
+      <label>Inicio del periodo<input id="pIni" placeholder="2025-01-01"></label>
+      <label>Fin del periodo<input id="pFin" placeholder="2025-12-31"></label>
+      <label>Entidad declarante<input id="dNombre"></label>
+      <label>NIF declarante<input id="dNif" maxlength="9"></label>
+      <label style="grid-column:span 2">Domicilio completo<input id="dDom"></label>
+      <label>Calle<input id="dCalle"></label>
+      <label>Código postal<input id="dCp"></label>
+      <label>Ciudad<input id="dCiudad"></label>
+      <label>Nombre del grupo<input id="gNombre"></label>
+      <label>Entidad matriz<input id="gMatriz"></label>
+      <label>Condición (Role)
+        <select id="role">
+          <option value="CBC-DAC4-1">CBC-DAC4-1 · Matriz</option>
+          <option value="CBC-DAC4-2">CBC-DAC4-2 · Entidad subrogada</option>
+          <option value="CBC-DAC4-8">CBC-DAC4-8 · Constitutiva completa, letra a)</option>
+          <option value="CBC-DAC4-9">CBC-DAC4-9 · Constitutiva completa, letra b)</option>
+          <option value="CBC-DAC4-10">CBC-DAC4-10 · Constitutiva completa, letra c)</option>
+          <option value="CBC-DAC4-11">CBC-DAC4-11 · Constitutiva completa, designada</option>
+          <option value="CBC-DAC4-12">CBC-DAC4-12 · Constitutiva incompleta, letra a)</option>
+          <option value="CBC-DAC4-13">CBC-DAC4-13 · Constitutiva incompleta, letra b)</option>
+          <option value="CBC-DAC4-14">CBC-DAC4-14 · Constitutiva incompleta, letra c)</option>
+          <option value="CBC-DAC4-15">CBC-DAC4-15 · Constitutiva incompleta, designada</option>
+        </select></label>
+      <label>Contacto (email o teléfono)<input id="contacto" placeholder="fiscal@empresa.com · 944 000 000"></label>
+      <label>Calidad de datos
+        <select id="calidad"><option>Medium</option><option>Maximum</option></select></label>
+    </div>
+    <p class="leyenda">El Role tiene que coincidir con la "Condición" que se puso en la comunicación previa; si no, la DFB rechaza la presentación.</p>
+
+    <h3 style="font-size:13.5px;margin:18px 0 6px">Reparto por jurisdicción fiscal</h3>
+    <div class="scroll"><table id="tJur"><thead><tr>
+      <th>País</th><th>Ingresos terceros</th><th>Ingresos vinculadas</th><th>Total ingresos</th><th>Resultado antes IS</th>
+      <th>IS pagado (caja)</th><th>IS devengado</th><th>Capital</th><th>Resultados no distribuidos</th><th>Plantilla</th><th>Activos tangibles</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="fila" style="margin-top:8px">
+      <button class="mini" id="bAddJur">+ Jurisdicción</button>
+      <label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" id="invertir" style="width:auto"> El Excel trae el IS devengado como gasto negativo (invertir signo al importar)</label>
+    </div>
+
+    <h3 style="font-size:13.5px;margin:18px 0 6px">Entidades integrantes</h3>
+    <div class="scroll"><table id="tEnt"><thead><tr>
+      <th>País</th><th>Razón social</th><th>NIF / TIN</th><th>Calle</th><th>CP</th><th>Ciudad</th><th>País constitución</th><th>Rol</th><th>Actividades (códigos)</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <button class="mini" id="bAddEnt" style="margin-top:8px">+ Entidad</button>
+    <p class="leyenda" id="leyendaAct"></p>
+
+    <h3 style="font-size:13.5px;margin:18px 0 6px">Información adicional</h3>
+    <textarea id="info" rows="3" placeholder="Fuente de los datos, tipo de cambio empleado, criterios…"></textarea>
+  </section>
+
+  <!-- 2. XML -->
+  <section>
+    <h2><span class="n">2</span>XML de presentación</h2>
+    <p class="ayuda">Se genera con el esquema oficial CbcNtnlPresentation v2.0 y se valida contra los XSD de la DFB y las reglas de su manual.</p>
+    <div class="fila"><button class="prim" id="bGenerar">Generar XML</button><button id="bValidar">Validar</button></div>
+    <div id="resValid"></div>
+    <textarea id="xml" class="xml" spellcheck="false" style="margin-top:10px" placeholder="Aquí aparecerá el XML…"></textarea>
+  </section>
+
+  <!-- 3. FIRMA -->
+  <section>
+    <h2><span class="n">3</span>Firma</h2>
+    <p class="ayuda">Carga el certificado de la empresa o de un apoderado (.pfx o .p12). Se queda solo en la memoria de esta app, en tu equipo. Al firmar se guarda una copia firmada (XMLDSig) del XML exacto que se va a enviar.</p>
+    <div class="fila">
+      <input type="file" id="fPfx" accept=".pfx,.p12" style="max-width:300px">
+      <input type="password" id="pPfx" placeholder="Contraseña del certificado" style="max-width:240px">
+      <button id="bCert">Cargar certificado</button>
+      <button class="mini" id="bOlvidar">Olvidar certificado</button>
+    </div>
+    <div id="infoCert" style="margin-top:10px"></div>
+    <div class="fila" style="margin-top:12px"><button class="firma" id="bFirmar" disabled>Firmar</button></div>
+    <div id="resFirma"></div>
+  </section>
+
+  <!-- 4. ENVÍO -->
+  <section>
+    <h2><span class="n">4</span>Envío a la DFB</h2>
+    <p class="ayuda">En modo prueba el envío va siempre con PresentationType = Simulation: la DFB valida todo y responde, pero no registra nada.</p>
+    <div class="fila">
+      <label style="display:flex;gap:6px;align-items:center"><input type="radio" name="modo" value="Simulation" checked style="width:auto"> Prueba (Simulation)</label>
+      <label style="display:flex;gap:6px;align-items:center" id="lblReal"><input type="radio" name="modo" value="Normal" style="width:auto" disabled> Presentación real (Normal)</label>
+      <button class="enviar" id="bEnviar" disabled>Enviar</button>
+    </div>
+    <div id="resEnvio" style="margin-top:12px"></div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const PAISES = ['ES','PT','PE','FR','IT','DE','GB','IE','NL','BE','LU','MT','AD','US','MX','CO','AR','CL','BR'];
+let modelo = nuevoModelo();
+let config = {};
+let firmadoHash = null;
+
+function nuevoModelo() {
+  return { periodo:{inicio:'',fin:''}, declarante:{pais:'ES'}, grupo:{}, role:'CBC-DAC4-1', contacto:'', calidad:'Medium',
+           jurisdicciones:[], entidades:[], infoAdicional:[], invertirSignoDevengado:true, filasResumen:[] };
+}
+
+async function api(ruta, cuerpo, tipo='application/json') {
+  const opt = cuerpo === undefined ? {} : { method:'POST', headers:{'Content-Type':tipo}, body: tipo==='application/json' ? JSON.stringify(cuerpo) : cuerpo };
+  const r = await fetch(ruta, opt);
+  const d = await r.json().catch(() => ({ error:'Respuesta no válida del servidor' }));
+  if (!r.ok) throw new Error(d.error || ('Error ' + r.status));
+  return d;
+}
+
+function caja(id, tipo, titulo, lista) {
+  const el = $(id);
+  if (!titulo && !(lista && lista.length)) { el.innerHTML=''; return; }
+  el.innerHTML = `<div class="avisos ${tipo}">${titulo ? `<b>${esc(titulo)}</b>` : ''}${lista && lista.length ? '<ul>' + lista.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : ''}</div>`;
+}
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => (Number(n)||0).toLocaleString('es-ES');
+
+// ---------- Formulario <-> modelo ----------
+const CAMPOS = [['pIni','periodo.inicio'],['pFin','periodo.fin'],['dNombre','declarante.nombre'],['dNif','declarante.nif'],['dDom','declarante.domicilio'],
+  ['dCalle','declarante.calle'],['dCp','declarante.cp'],['dCiudad','declarante.ciudad'],['gNombre','grupo.nombre'],['gMatriz','grupo.matriz'],
+  ['role','role'],['contacto','contacto'],['calidad','calidad']];
+const get = (o,p) => p.split('.').reduce((a,k)=>a?.[k], o);
+const set = (o,p,v) => { const k=p.split('.'); let a=o; k.slice(0,-1).forEach(x=>a=a[x]??=({})); a[k.at(-1)]=v; };
+
+function pintar() {
+  CAMPOS.forEach(([id,p]) => $('#'+id).value = get(modelo,p) ?? '');
+  $('#invertir').checked = !!modelo.invertirSignoDevengado;
+  $('#info').value = (modelo.infoAdicional||[]).map(i=>i.texto).join('\n');
+  pintarJur(); pintarEnt();
+}
+function leerFormulario() {
+  CAMPOS.forEach(([id,p]) => set(modelo,p,$('#'+id).value.trim()));
+  modelo.declarante.nif = (modelo.declarante.nif||'').toUpperCase().replace(/[\s.-]/g,'');
+  modelo.invertirSignoDevengado = $('#invertir').checked;
+  const t = $('#info').value.trim();
+  modelo.infoAdicional = t ? [{ idioma:'ES', texto:t }] : [];
+}
+CAMPOS.forEach(([id]) => $('#'+id).addEventListener('change', () => { leerFormulario(); invalidar(); }));
+$('#info').addEventListener('change', () => { leerFormulario(); invalidar(); });
+
+const COLS = ['terceros','vinculadas','total','resultado','pagado','devengado','capital','reservas','plantilla','activos'];
+function selPais(v, cls) { return `<select class="${cls}">${[...new Set([v,...PAISES].filter(Boolean))].map(p=>`<option ${p===v?'selected':''}>${p}</option>`).join('')}<option value="">otro…</option></select>`; }
+function pintarJur() {
+  $('#tJur tbody').innerHTML = modelo.jurisdicciones.map((j,i) => `<tr data-i="${i}" title="${esc(j.origen||'')}">
+    <td>${selPais(j.pais,'jp')}</td>
+    ${COLS.map(c => c==='total' ? `<td class="total" data-c="total">${fmt(j.total)}</td>` : `<td><input class="num" data-c="${c}" value="${j[c]??0}"></td>`).join('')}
+    <td><button class="mini" data-borrar>✕</button></td></tr>`).join('');
+}
+$('#tJur').addEventListener('change', e => {
+  const tr = e.target.closest('tr'); if (!tr) return; const j = modelo.jurisdicciones[tr.dataset.i];
+  if (e.target.classList.contains('jp')) j.pais = e.target.value || prompt('Código ISO del país (2 letras)','')?.toUpperCase() || '';
+  else { j[e.target.dataset.c] = Math.round(Number(String(e.target.value).replace(/\./g,'').replace(',','.'))||0); }
+  j.total = (j.terceros||0) + (j.vinculadas||0);
+  pintarJur(); invalidar();
+});
+$('#tJur').addEventListener('click', e => { if (e.target.dataset.borrar!==undefined) { modelo.jurisdicciones.splice(e.target.closest('tr').dataset.i,1); pintarJur(); invalidar(); }});
+$('#bAddJur').onclick = () => { modelo.jurisdicciones.push(Object.fromEntries([['pais',''],...COLS.map(c=>[c,0])])); pintarJur(); invalidar(); };
+
+const ECAMPOS = ['nombre','nif','calle','cp','ciudad'];
+function pintarEnt() {
+  $('#tEnt tbody').innerHTML = modelo.entidades.map((e,i) => `<tr data-i="${i}">
+    <td>${selPais(e.pais,'ep')}</td>
+    ${ECAMPOS.map(c=>`<td><input data-c="${c}" value="${esc(e[c]||'')}"></td>`).join('')}
+    <td><input data-c="paisConstitucion" value="${esc(e.paisConstitucion||'')}" maxlength="2" style="width:50px"></td>
+    <td><select data-c="rol"><option value="" ${!e.rol?'selected':''}>—</option><option value="CBC801" ${e.rol==='CBC801'?'selected':''}>CBC801 Matriz</option><option value="CBC802" ${e.rol==='CBC802'?'selected':''}>CBC802 Declarante</option><option value="CBC803" ${e.rol==='CBC803'?'selected':''}>CBC803 Matriz y declarante</option></select></td>
+    <td><input data-c="actividades" value="${esc((e.actividades||[]).join(', '))}" style="min-width:130px"></td>
+    <td><button class="mini" data-borrar>✕</button></td></tr>`).join('');
+}
+$('#tEnt').addEventListener('change', ev => {
+  const tr = ev.target.closest('tr'); if (!tr) return; const e = modelo.entidades[tr.dataset.i]; const c = ev.target.dataset.c;
+  if (ev.target.classList.contains('ep')) e.pais = ev.target.value || prompt('Código ISO del país (2 letras)','')?.toUpperCase() || '';
+  else if (c==='actividades') e.actividades = ev.target.value.toUpperCase().split(/[\s,;]+/).filter(Boolean);
+  else e[c] = ev.target.value.trim();
+  invalidar();
+});
+$('#tEnt').addEventListener('click', e => { if (e.target.dataset.borrar!==undefined) { modelo.entidades.splice(e.target.closest('tr').dataset.i,1); pintarEnt(); invalidar(); }});
+$('#bAddEnt').onclick = () => { modelo.entidades.push({ pais:'ES', nombre:'', nif:'', calle:'', cp:'', ciudad:'', actividades:[], rol:'' }); pintarEnt(); invalidar(); };
+
+// ---------- Excel ----------
+$('#bExcel').onclick = async () => {
+  const f = $('#fExcel').files[0]; if (!f) return caja('#avisosExcel','error','Elige primero el fichero Excel.');
+  try {
+    caja('#avisosExcel','', 'Leyendo Excel…');
+    modelo = await api('/api/excel', await f.arrayBuffer(), 'application/octet-stream');
+    modelo.calidad = 'Medium';
+    pintar(); invalidar();
+    caja('#avisosExcel', modelo.avisos.length ? '' : 'ok',
+      `Importado: ${modelo.jurisdicciones.length} jurisdicciones y ${modelo.entidades.length} entidades.` + (modelo.avisos.length ? ' Revisa esto:' : ''), modelo.avisos);
+  } catch (e) { caja('#avisosExcel','error','No se ha podido leer el Excel: ' + e.message); }
+};
+
+// ---------- XML ----------
+function mostrarValidacion(v) {
+  const lista = [...v.xsd.map(x=>'XSD · '+x), ...v.errores];
+  if (v.valido) caja('#resValid','ok','XML válido contra el XSD y las reglas de la DFB.' + (v.avisos.length ? ' Avisos:' : ''), v.avisos);
+  else caja('#resValid','error','El XML tiene errores:', [...lista, ...v.avisos.map(a=>'Aviso · '+a)]);
+}
+$('#bGenerar').onclick = async () => {
+  leerFormulario();
+  try { const r = await api('/api/generar', modelo); $('#xml').value = r.xml; mostrarValidacion(r.validacion); invalidar(true); }
+  catch (e) { caja('#resValid','error', e.message); }
+};
+$('#bValidar').onclick = async () => {
+  try { mostrarValidacion(await api('/api/validar', $('#xml').value, 'application/xml')); } catch (e) { caja('#resValid','error', e.message); }
+};
+$('#xml').addEventListener('input', () => invalidar(true));
+
+// ---------- Certificado y firma ----------
+function pintarCert(info) {
+  $('#chipCert').className = 'chip' + (info ? ' ok' : '');
+  $('#chipCert').textContent = info ? 'Certificado: ' + (info.organizacion || info.titular) : 'Sin certificado';
+  $('#infoCert').innerHTML = info ? `<div class="caja kv">
+    <b>Titular</b><span>${esc(info.titular)}</span><b>Entidad</b><span>${esc(info.organizacion||'—')} ${info.nifEntidad?'('+esc(info.nifEntidad)+')':''}</span>
+    <b>NIF titular</b><span>${esc(info.nifTitular||'—')}</span><b>Emisor</b><span>${esc(info.emisor)}</span>
+    <b>Válido</b><span>${esc(info.validoDesde)} a ${esc(info.validoHasta)} ${info.vigente?'':'<b style="color:var(--rojo)">· NO VIGENTE</b>'}</span></div>` : '';
+  actualizarBotones();
+}
+$('#bCert').onclick = async () => {
+  const f = $('#fPfx').files[0]; if (!f) return caja('#resFirma','error','Elige el fichero .pfx o .p12.');
+  const b = new Uint8Array(await f.arrayBuffer()); let s=''; for (let i=0;i<b.length;i+=0x8000) s += String.fromCharCode(...b.subarray(i,i+0x8000));
+  try { config.certificado = await api('/api/certificado', { pfxBase64: btoa(s), password: $('#pPfx').value }); $('#pPfx').value=''; pintarCert(config.certificado); caja('#resFirma'); }
+  catch (e) { caja('#resFirma','error', e.message); }
+};
+$('#bOlvidar').onclick = async () => { await api('/api/certificado/olvidar', {}); config.certificado = null; firmadoHash=null; pintarCert(null); caja('#resFirma'); };
+$('#bFirmar').onclick = async () => {
+  try {
+    const r = await api('/api/firmar', $('#xml').value, 'application/xml');
+    if (!r.firmado) { mostrarValidacion(r.validacion); return caja('#resFirma','error','No se firma: el XML tiene errores (mira el paso 2).'); }
+    firmadoHash = r.hash;
+    caja('#resFirma','ok', `Firmado por ${r.firmante}. Huella SHA-256 del XML: ${r.hash.slice(0,16)}…`, ['Guardado en: ' + r.ficheros.join(' y ')]);
+    actualizarBotones();
+  } catch (e) { caja('#resFirma','error', e.message); }
+};
+
+// ---------- Envío ----------
+$('#bEnviar').onclick = async () => {
+  const modo = document.querySelector('input[name=modo]:checked').value;
+  if (modo === 'Normal' && !confirm('Vas a hacer la PRESENTACIÓN REAL del Modelo 231 ante la Hacienda Foral de Bizkaia. Quedará registrada. ¿Continuar?')) return;
+  $('#bEnviar').disabled = true; $('#resEnvio').innerHTML = '<div class="caja">Enviando a la DFB…</div>';
+  try {
+    const r = await api('/api/enviar', { xml: $('#xml').value, modo });
+    if (!r.enviado) { mostrarValidacion(r.validacion); $('#resEnvio').innerHTML=''; return; }
+    pintarRespuesta(r);
+  } catch (e) { $('#resEnvio').innerHTML = `<div class="avisos error">${esc(e.message)}</div>`; }
+  finally { actualizarBotones(); }
+};
+function pintarRespuesta(r) {
+  const x = r.resultado; let html = '';
+  if (x.tipo === 'Receipt') {
+    const color = x.resultado === 'Accepted' ? 'var(--verde)' : x.resultado === 'Rejected' ? 'var(--rojo)' : 'var(--ambar)';
+    const txt = { 'Accepted':'Aceptada', 'Partially accepted':'Aceptada parcialmente', 'Rejected':'Rechazada' }[x.resultado] || x.resultado;
+    html += `<div class="caja"><div class="resultado" style="color:${color}">${esc(txt)} ${r.modo==='Simulation'?'(simulación, no registrada)':''}</div>
+      <div class="kv" style="margin-top:6px"><b>Referencia</b><span>${esc(x.referencia||'—')}</span><b>CSV</b><span>${esc(x.csv||'—')}</span>
+      <b>Fecha y hora</b><span>${esc(x.fechaHora||'—')}</span><b>Expediente</b><span>${esc(x.expediente||'—')}</span>
+      <b>Presentador</b><span>${esc(x.presentador||'—')} ${x.relacion?'· '+esc(x.relacion):''}</span>
+      <b>Registros</b><span>${esc(x.aceptados||0)} aceptados · ${esc(x.rechazados||0)} rechazados</span></div></div>`;
+    if (x.errores.length) html += `<div class="scroll" style="margin-top:10px"><table><thead><tr><th>Registro</th><th>Tipo</th><th>Código</th><th>Detalle</th></tr></thead><tbody>${
+      x.errores.map(e=>`<tr><td>${esc(e.docRefId)}</td><td>${esc(e.tipo)}</td><td>${esc(e.codigo)}</td><td>${esc(e.detalle)}</td></tr>`).join('')}</tbody></table></div>`;
+  } else if (x.tipo === 'SoapFault') {
+    html += `<div class="avisos error"><b>La DFB ha devuelto un error (SoapFault)</b><ul><li>${esc(x.codigo)}: ${esc(x.mensaje)}</li>${x.detalle?`<li>${esc(x.detalle)}</li>`:''}</ul></div>`;
+  } else {
+    html += `<div class="avisos error"><b>Respuesta no reconocida (HTTP ${r.estadoHttp}).</b> Mira el detalle abajo.</div>`;
+  }
+  html += `<p class="leyenda">Guardado en: ${r.ficheros.map(esc).join(' · ')}</p><details><summary>Ver respuesta completa</summary><pre>${esc(r.respuesta)}</pre></details>`;
+  $('#resEnvio').innerHTML = html;
+}
+
+// ---------- Estado de botones ----------
+function invalidar(soloXml) {
+  if (!soloXml) caja('#resValid');
+  firmadoHash = null; caja('#resFirma'); actualizarBotones();
+}
+function actualizarBotones() {
+  const hayXml = $('#xml').value.trim().length > 0;
+  $('#bFirmar').disabled = !(hayXml && config.certificado);
+  $('#bEnviar').disabled = !(hayXml && config.certificado && firmadoHash);
+}
+document.querySelectorAll('input[name=modo]').forEach(r => r.addEventListener('change', () => {
+  const real = document.querySelector('input[name=modo]:checked').value === 'Normal';
+  $('#chipModo').className = 'chip ' + (real ? 'real' : 'prueba');
+  $('#chipModo').textContent = real ? 'PRESENTACIÓN REAL · Normal' : 'MODO PRUEBA · Simulation';
+}));
+
+(async () => {
+  config = await api('/api/config');
+  $('#chipEndpoint').textContent = 'DFB: ' + new URL(config.endpoint).host;
+  $('#chipEndpoint').title = config.endpoint;
+  $('#leyendaAct').textContent = 'Códigos de actividad: ' + config.actividades.map(([c,t]) => `${c} ${t}`).join(' · ');
+  if (config.permitirNormal) { document.querySelector('input[value=Normal]').disabled = false; }
+  else $('#lblReal').title = 'Desactivado. Arranca la app con PERMITIR_NORMAL=1 cuando la simulación salga aceptada.';
+  pintarCert(config.certificado);
+  pintar();
+})();
+</script>
+</body>
+</html>

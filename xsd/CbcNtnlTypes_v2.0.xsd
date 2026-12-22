@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- editado con XMLSpy v2015 rel. 4 sp1 (x64) (http://www.altova.com) por AEAT (Agencia Estatal de Administración Tributaria) -->
+<xsd:schema xmlns:cty="urn:aeat:cbcdac4:ntnltypes:v20" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:aeat:cbcdac4:ntnltypes:v20" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.0">
+	<!-- DataQuality_Type Type -->
+	<xsd:simpleType name="DataQuality_Type">
+		<xsd:restriction base="xsd:token">
+			<xsd:enumeration value="Medium">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">La presentación será aceptada aunque existan anomalías</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="Maximum">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">La presentación sólo será aceptada cuando no existan errores ni anomalías</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<!-- PresentationType_Type Type -->
+	<xsd:simpleType name="PresentationType_Type">
+		<xsd:restriction base="xsd:token">
+			<xsd:enumeration value="Normal">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Una vez validada será recibida por la AEAT y se devolverá el justificante de presentación</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="Simulation">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Se validará la presentación devolviendo, en su caso, la lista de errores. Si la presentación es válida no será aceptada por la AEAT y no se devolverá un justificante de presentación</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<!-- Result_Type Type -->
+	<xsd:simpleType name="Result_Type">
+		<xsd:restriction base="xsd:token">
+			<xsd:enumeration value="Accepted"/>
+			<xsd:enumeration value="Partially accepted"/>
+			<xsd:enumeration value="Rejected"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<!-- Error_Type Type -->
+	<xsd:complexType name="Error_Type">
+		<xsd:sequence>
+			<xsd:element name="ErrorType" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Tipo de error: aviso o error</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ErrorCode" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Código del aviso o error</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ErrorDetails" type="xsd:string">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="es">Detalle del aviso o error</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

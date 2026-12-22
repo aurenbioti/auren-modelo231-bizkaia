@@ -1,0 +1,7 @@
+node_modules/
+salidas/*
+!salidas/.gitkeep
+dev/certs/
+dev/ultimo_recibido.xml
+*.pfx
+*.p12

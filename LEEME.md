@@ -28,6 +28,8 @@ La app solo escucha en tu equipo (127.0.0.1). El certificado se queda en memoria
 3. **Firma.** Carga el .pfx con su contraseña y pulsa *Firmar*. Se guardan en `salidas/` el XML y una copia firmada (XMLDSig RSA-SHA256) como prueba de lo que se presenta.
 4. **Envío.** Con *Prueba (Simulation)* marcado, pulsa *Enviar*. Verás si la presentación sale aceptada, aceptada parcialmente o rechazada, con los errores registro por registro. La petición y la respuesta se guardan en `salidas/`.
 
+Si alguna entidad no tiene ciudad, la app pregunta al generar si quieres completarla o seguir sin ella. La respuesta se guarda en `salidas/`.
+
 Si cambias algo del XML después de firmar, la app obliga a firmar otra vez antes de enviar.
 
 ## Sobre la firma
@@ -53,9 +55,11 @@ Cuando la simulación salga **aceptada**, arranca la app con envíos reales habi
 - Windows: `iniciar-REAL.bat`
 - Mac / Linux: `PERMITIR_NORMAL=1 npm start`
 
-Aparecerá la opción *Presentación real (Normal)*, que pide confirmación antes de enviar. Guarda la respuesta: lleva el **CSV** de 16 caracteres, la fecha y la hora.
+Aparecerá la opción *Presentación real (Normal)*, que pide confirmación antes de enviar. Se guarda también una copia firmada de lo presentado (`…_REAL_firmado.xml`). Guarda la respuesta: lleva el **CSV** de 16 caracteres, la fecha y la hora.
 
 Antes, asegúrate de que la **comunicación previa** está presentada y de que su "Condición" coincide con el Role del XML (CBC-DAC4-1 = Matriz).
+
+La app solo permite **una presentación real por NIF y ejercicio**. Si se corta la conexión, no se sabe si la DFB la ha registrado: la app bloquea otros envíos reales hasta que consultes con la DFB y confirmes en la pantalla que no consta. No borres los ficheros `salidas/estado-real_…json`: son los que evitan duplicar la presentación.
 
 ## Ficheros
 
@@ -66,6 +70,7 @@ Antes, asegúrate de que la **comunicación previa** está presentada y de que s
 | `lib/xml.js` | Generación del XML (CbcNtnlPresentation v2.0) |
 | `lib/validar.js` | Validación XSD y reglas del manual de la DFB |
 | `lib/certificado.js` | Lectura del .pfx y firma XMLDSig |
+| `lib/estado-real.js` | Registro de envíos reales, para no presentar dos veces |
 | `lib/soap.js` | Llamada SOAP a la DFB e interpretación de la respuesta |
 | `public/index.html` | La pantalla |
 | `xsd/` | XSD oficiales de la DFB (los del ZIP de bizkaia.eus) y su WSDL |

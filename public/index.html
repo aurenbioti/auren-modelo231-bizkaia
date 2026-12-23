@@ -96,6 +96,7 @@
           <option value="CBC-DAC4-15">CBC-DAC4-15 · Constitutiva incompleta, designada</option>
         </select></label>
       <label>Contacto (email o teléfono)<input id="contacto" placeholder="fiscal@empresa.com · 944 000 000"></label>
+      <label>Aviso de periodo (solo si no es de 12 meses)<input id="aviso"></label>
       <label>Calidad de datos
         <select id="calidad"><option>Medium</option><option>Maximum</option></select></label>
     </div>
@@ -127,6 +128,7 @@
     <h2><span class="n">2</span>XML de presentación</h2>
     <p class="ayuda">Se genera con el esquema oficial CbcNtnlPresentation v2.0 y se valida contra los XSD de la DFB y las reglas de su manual.</p>
     <div class="fila"><button class="prim" id="bGenerar">Generar XML</button><button id="bValidar">Validar</button></div>
+    <div id="pregCiudad"></div>
     <div id="resValid"></div>
     <textarea id="xml" class="xml" spellcheck="false" style="margin-top:10px" placeholder="Aquí aparecerá el XML…"></textarea>
   </section>
@@ -155,6 +157,7 @@
       <label style="display:flex;gap:6px;align-items:center" id="lblReal"><input type="radio" name="modo" value="Normal" style="width:auto" disabled> Presentación real (Normal)</label>
       <button class="enviar" id="bEnviar" disabled>Enviar</button>
     </div>
+    <div id="envioReal"></div>
     <div id="resEnvio" style="margin-top:12px"></div>
   </section>
 </main>
@@ -175,7 +178,7 @@ async function api(ruta, cuerpo, tipo='application/json') {
   const opt = cuerpo === undefined ? {} : { method:'POST', headers:{'Content-Type':tipo}, body: tipo==='application/json' ? JSON.stringify(cuerpo) : cuerpo };
   const r = await fetch(ruta, opt);
   const d = await r.json().catch(() => ({ error:'Respuesta no válida del servidor' }));
-  if (!r.ok) throw new Error(d.error || ('Error ' + r.status));
+  if (!r.ok) throw Object.assign(new Error(d.error || ('Error ' + r.status)), { incierto: d.incierto });
   return d;
 }
 
@@ -190,7 +193,7 @@ const fmt = n => (Number(n)||0).toLocaleString('es-ES');
 // ---------- Formulario <-> modelo ----------
 const CAMPOS = [['pIni','periodo.inicio'],['pFin','periodo.fin'],['dNombre','declarante.nombre'],['dNif','declarante.nif'],['dDom','declarante.domicilio'],
   ['dCalle','declarante.calle'],['dCp','declarante.cp'],['dCiudad','declarante.ciudad'],['gNombre','grupo.nombre'],['gMatriz','grupo.matriz'],
-  ['role','role'],['contacto','contacto'],['calidad','calidad']];
+  ['role','role'],['aviso','aviso'],['contacto','contacto'],['calidad','calidad']];
 const get = (o,p) => p.split('.').reduce((a,k)=>a?.[k], o);
 const set = (o,p,v) => { const k=p.split('.'); let a=o; k.slice(0,-1).forEach(x=>a=a[x]??=({})); a[k.at(-1)]=v; };
 
@@ -262,16 +265,35 @@ $('#bExcel').onclick = async () => {
 };
 
 // ---------- XML ----------
-function mostrarValidacion(v) {
+function mostrarValidacion(v, recuento) {
+  const cuenta = recuento ? ` Incluye ${recuento.jurisdicciones} jurisdicciones y ${recuento.entidades} entidades.` : '';
   const lista = [...v.xsd.map(x=>'XSD · '+x), ...v.errores];
-  if (v.valido) caja('#resValid','ok','XML válido contra el XSD y las reglas de la DFB.' + (v.avisos.length ? ' Avisos:' : ''), v.avisos);
+  if (v.valido) caja('#resValid','ok','XML válido contra el XSD y las reglas de la DFB.' + cuenta + (v.avisos.length ? ' Avisos:' : ''), v.avisos);
   else caja('#resValid','error','El XML tiene errores:', [...lista, ...v.avisos.map(a=>'Aviso · '+a)]);
 }
-$('#bGenerar').onclick = async () => {
+async function generar(aceptarSinCiudad) {
   leerFormulario();
-  try { const r = await api('/api/generar', modelo); $('#xml').value = r.xml; mostrarValidacion(r.validacion); invalidar(true); }
-  catch (e) { caja('#resValid','error', e.message); }
-};
+  $('#pregCiudad').innerHTML = ''; $('#xml').value = ''; invalidar();
+  try {
+    const r = await api('/api/generar', { ...modelo, aceptarSinCiudad });
+    if (r.sinCiudad) return preguntarCiudad(r.sinCiudad);
+    $('#xml').value = r.xml; mostrarValidacion(r.validacion, r.recuento); invalidar(true);
+  } catch (e) { caja('#resValid','error', e.message); }
+}
+$('#bGenerar').onclick = () => generar(false);
+function preguntarCiudad(lista) {
+  $('#pregCiudad').innerHTML = `<div class="avisos"><b>Estas entidades no tienen ciudad. ¿Qué quieres hacer?</b>
+    <ul>${lista.map(e => `<li>${esc(e.pais)} · ${esc(e.nombre || 'Sin nombre')} ${e.nif ? '(' + esc(e.nif) + ')' : ''}</li>`).join('')}</ul>
+    <p>Sin ciudad, la dirección va en formato libre y la DFB podría rechazarla. Tu respuesta queda guardada.</p>
+    <div class="fila"><button class="prim" id="bCompletar">Volver y completarlas</button><button id="bSinCiudad">Generar sin ciudad</button></div></div>`;
+  $('#bSinCiudad').onclick = () => generar(true);
+  $('#bCompletar').onclick = () => {
+    $('#pregCiudad').innerHTML = '';
+    const i = modelo.entidades.findIndex(e => !(e.ciudad || '').replace(/^-$/, '').trim());
+    const campo = document.querySelector(`#tEnt tr[data-i="${i}"] input[data-c="ciudad"]`);
+    if (campo) { campo.scrollIntoView({ block:'center' }); campo.focus(); }
+  };
+}
 $('#bValidar').onclick = async () => {
   try { mostrarValidacion(await api('/api/validar', $('#xml').value, 'application/xml')); } catch (e) { caja('#resValid','error', e.message); }
 };
@@ -299,7 +321,7 @@ $('#bFirmar').onclick = async () => {
     const r = await api('/api/firmar', $('#xml').value, 'application/xml');
     if (!r.firmado) { mostrarValidacion(r.validacion); return caja('#resFirma','error','No se firma: el XML tiene errores (mira el paso 2).'); }
     firmadoHash = r.hash;
-    caja('#resFirma','ok', `Firmado por ${r.firmante}. Huella SHA-256 del XML: ${r.hash.slice(0,16)}…`, ['Guardado en: ' + r.ficheros.join(' y ')]);
+    caja('#resFirma','ok', `Firmado por ${r.firmante}. Huella SHA-256 del XML: ${r.hash.slice(0,16)}…`, [...r.avisos, 'Guardado en: ' + r.ficheros.join(' y ')]);
     actualizarBotones();
   } catch (e) { caja('#resFirma','error', e.message); }
 };
@@ -314,8 +336,35 @@ $('#bEnviar').onclick = async () => {
     if (!r.enviado) { mostrarValidacion(r.validacion); $('#resEnvio').innerHTML=''; return; }
     pintarRespuesta(r);
   } catch (e) { $('#resEnvio').innerHTML = `<div class="avisos error">${esc(e.message)}</div>`; }
-  finally { actualizarBotones(); }
+  finally { actualizarBotones(); if (modo === 'Normal') await cargarEnviosReales(); }
 };
+
+// ---------- Envíos reales anteriores ----------
+async function cargarEnviosReales() {
+  try { pintarEnviosReales((await api('/api/config')).enviosReales); } catch (e) { caja('#envioReal','error', e.message); }
+}
+function pintarEnviosReales(lista) {
+  const nombres = { aceptado:'aceptada', parcial:'aceptada parcialmente' };
+  $('#envioReal').innerHTML = (lista || []).map(x => {
+    const quien = esc(x.clave.replace('_', ' · ejercicio '));
+    if (x.enCurso) return `<div class="avisos"><b>Envío real en curso: ${quien}</b></div>`;
+    if (nombres[x.estado]) return `<div class="avisos ${x.estado === 'aceptado' ? 'ok' : ''}"><b>Presentación real ${nombres[x.estado]}: ${quien}</b> ${x.csv ? 'CSV ' + esc(x.csv) : ''}<br>La app no permite enviar otra.${x.estado === 'parcial' ? ' Consulta con la DFB cómo presentar lo rechazado.' : ''}</div>`;
+    if (!x.desbloqueable) return '';
+    return `<div class="avisos error" data-clave="${esc(x.clave)}"><b>Envío real sin respuesta clara: ${quien}</b><br>
+      La DFB puede haberlo registrado. No regeneres el XML. Consulta antes con la DFB.
+      <label style="display:flex;gap:6px;align-items:center;margin:8px 0;color:inherit"><input type="checkbox" data-confirmo style="width:auto"> He consultado con la DFB y la presentación no consta registrada</label>
+      <button data-desbloquear disabled>Desbloquear envío real</button> <span data-error></span></div>`;
+  }).join('');
+}
+$('#envioReal').addEventListener('change', e => {
+  if (e.target.dataset.confirmo !== undefined) e.target.closest('[data-clave]').querySelector('[data-desbloquear]').disabled = !e.target.checked;
+});
+$('#envioReal').addEventListener('click', async e => {
+  if (e.target.dataset.desbloquear === undefined) return;
+  const c = e.target.closest('[data-clave]');
+  try { pintarEnviosReales((await api('/api/desbloquear', { clave: c.dataset.clave, confirmo: c.querySelector('[data-confirmo]').checked })).enviosReales); }
+  catch (err) { c.querySelector('[data-error]').textContent = err.message; }
+});
 function pintarRespuesta(r) {
   const x = r.resultado; let html = '';
   if (x.tipo === 'Receipt') {
@@ -333,13 +382,14 @@ function pintarRespuesta(r) {
   } else {
     html += `<div class="avisos error"><b>Respuesta no reconocida (HTTP ${r.estadoHttp}).</b> Mira el detalle abajo.</div>`;
   }
+  if (r.avisos.length) html += `<div class="avisos error">${r.avisos.map(esc).join('<br>')}</div>`;
   html += `<p class="leyenda">Guardado en: ${r.ficheros.map(esc).join(' · ')}</p><details><summary>Ver respuesta completa</summary><pre>${esc(r.respuesta)}</pre></details>`;
   $('#resEnvio').innerHTML = html;
 }
 
 // ---------- Estado de botones ----------
 function invalidar(soloXml) {
-  if (!soloXml) caja('#resValid');
+  if (!soloXml) { caja('#resValid'); $('#pregCiudad').innerHTML = ''; }
   firmadoHash = null; caja('#resFirma'); actualizarBotones();
 }
 function actualizarBotones() {
@@ -361,6 +411,7 @@ document.querySelectorAll('input[name=modo]').forEach(r => r.addEventListener('c
   if (config.permitirNormal) { document.querySelector('input[value=Normal]').disabled = false; }
   else $('#lblReal').title = 'Desactivado. Arranca la app con PERMITIR_NORMAL=1 cuando la simulación salga aceptada.';
   pintarCert(config.certificado);
+  pintarEnviosReales(config.enviosReales);
   pintar();
 })();
 </script>

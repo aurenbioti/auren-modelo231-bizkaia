@@ -77,11 +77,13 @@ lib/excel.js         Excel -> modelo JSON
 lib/xml.js           modelo -> XML Presentation v2.0 (también limpia caracteres prohibidos y cambia PresentationType)
 lib/validar.js       XSD (xmllint-wasm, sin dependencias nativas) + reglas del manual
 lib/certificado.js   .pfx -> PEM con node-forge, datos del titular, firma XMLDSig (xml-crypto)
+lib/estado-real.js   Registro en disco de envíos reales (uno por NIF y ejercicio) y su bloqueo
 lib/soap.js          Sobre SOAP, https con key/cert PEM (no con pfx: OpenSSL 3 rechaza los .pfx antiguos), lectura del Receipt
 public/index.html    Pantalla (HTML + JS sin frameworks)
 xsd/                 XSD oficiales DFB v2.0 + WSDL descargado
 docs/                Manual técnico DFB y Excel de ejemplo ficticio
-dev/                 Mock de la DFB, certificados de prueba y prueba de punta a punta
+dev/                 Mock de la DFB, certificados de prueba, prueba de punta a punta y utilidades de test
+test/                Pruebas automáticas (npm test). Usan el mock y carpetas temporales
 salidas/             Todo lo generado y enviado (XML, copia firmada, petición, respuesta, resultado.json)
 ```
 
@@ -90,9 +92,15 @@ Decisiones de diseño:
 - El certificado solo está en memoria.
 - Enviar exige que el XML no haya cambiado desde la firma (se compara el SHA-256).
 - En modo prueba el servidor **fuerza** `Simulation` sea cual sea el contenido del XML.
+- `comprobarTipo` (`lib/xml.js`) es la última barrera antes de enviar: lee el tipo con el parser. No quitarla, porque `fijarTipo` solo sustituye texto.
+- Los errores de modelo (`validarModelo`) impiden devolver el XML, porque al firmar ya no se podrían detectar.
+- Un envío real se anota en `salidas/estado-real_<NIF>_<año>.json` **antes** de enviar. Si no hay respuesta clara queda `incierto` y bloquea otros envíos reales hasta que el usuario lo desbloquea en la pantalla. Los aceptados y parciales no se desbloquean.
+- El dígito de control del NIF es solo un aviso: el NIF del ejemplo oficial (A12345678) no lo cumple.
 - El servidor rechaza peticiones POST que lleguen con un `Origin` que no sea localhost.
 
 ## Probar en local
+
+Pruebas automáticas, sin preparar nada más: `npm install` y `npm test`. Para probar a mano:
 
 ```bash
 npm install
